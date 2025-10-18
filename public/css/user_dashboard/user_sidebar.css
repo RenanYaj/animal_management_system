@@ -1,0 +1,45 @@
+/* User Sidebar Styles */
+.sidebar {
+    background-color: #cc5121;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav a {
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav a:hover {
+    background-color: #80381D;
+    color: white;
+}
+
+.sidebar-nav li.active > a {
+    background-color: #80381D;
+    color: white;
+}
+
+/* Mobile sidebar styles */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+}
+
+/* Desktop sidebar styles */
+@media (min-width: 769px) {
+    .sidebar.collapsed {
+        width: 70px;
+    }
+    
+    .sidebar.collapsed .nav-text,
+    .sidebar.collapsed .sidebar-title {
+        display: none;
+    }
+} 

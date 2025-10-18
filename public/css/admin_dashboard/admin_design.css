@@ -1,0 +1,141 @@
+:root {
+    --primary-color: #cc5121;
+    --secondary-color: #80381D;
+    --background-color: #FFC396;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    background-color: var(--background-color);
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.main-content {
+    margin-left: 250px;
+    margin-top: 60px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    background-color: var(--background-color);
+    min-height: 100vh;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.8);
+    margin-bottom: 1.5rem;
+    text-transform: capitalize;
+    position: relative;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Desktop styles for collapsed sidebar */
+@media (min-width: 769px) {
+    body.sidebar-collapsed .main-content {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+    }
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+    .sidebar.active ~ .main-content {
+        margin-left: 260px;
+        width: calc(100% - 260px);
+    }
+    .dashboard-title {
+        font-size: 2rem;
+    }
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--background-color);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.stat-info h3 {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.stat-info p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.activity-icon {
+    width: 45px;
+    height: 45px;
+    background-color: var(--background-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+}
+
+/* Ensure the background extends to the bottom */
+#app {
+    min-height: 100vh;
+    background-color: var(--background-color);
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.9);
+} 
